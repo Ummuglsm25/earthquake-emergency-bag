@@ -1,31 +1,30 @@
 # Smart Earthquake Emergency Bag Assistant
+A Java console application that builds capacity-controlled emergency bags for families, based on each member's category and the earthquake risk level.
 
-Aile üyelerinin kategorisine ve deprem risk seviyesine göre kapasite kontrollü acil durum çantası hazırlayan Java konsol uygulaması.
+## Features
+- Create and manage multiple bags
+- Add family members by category: Adult, Elderly, Baby, Chronic Patient
+- Choose the base item list by risk level (High / Medium / Low)
+- Load items from text files and add new items to any category
+- Warn with a custom exception when the bag capacity is exceeded
+- Export a bag summary (items, total weight, capacity, status) to a `.txt` file
 
-## Özellikler
-- Birden fazla çanta oluşturma ve yönetme
-- Aile üyelerini kategoriye göre ekleme: Yetişkin, Yaşlı, Bebek, Kronik Hasta
-- Risk seviyesine göre (Yüksek / Orta / Düşük) temel eşya listesi seçme
-- Eşyaları metin dosyalarından okuma, kategorilere yeni eşya ekleme
-- Çanta kapasitesi aşıldığında özel exception ile uyarı verme
-- Çanta özetini (eşyalar, toplam ağırlık, kapasite, durum) `.txt` dosyasına aktarma
-
-## Kullanılan Kavramlar
-- **OOP:** Soyut sınıf (`Person`) ve kalıtım (`Adult`, `Baby`, `Elderly`, `ChronicPatient`), polimorfizm
+## Concepts Used
+- **OOP:** abstract class (`Person`), inheritance (`Adult`, `Baby`, `Elderly`, `ChronicPatient`), polymorphism
 - **Interface:** `Weighable`
 - **Enum:** `RiskLevel`
 - **Custom exception:** `OverweightBagException`
-- **Dosya işlemleri:** `Scanner`, `FileWriter`, `PrintWriter` ile okuma, yazma ve ekleme
+- **File I/O:** reading, writing and appending with `Scanner`, `FileWriter` and `PrintWriter`
 - **Collections:** `List`, `ArrayList`
 
-## Eşya Dosyası Formatı
-Her satır `eşya adı;ağırlık(kg)` şeklindedir:
+## Item File Format
+Each line is `item name;weight in kg`:
 ```
-Su (1 litre);1.0
-İlk yardım çantası;0.8
+Water (1 liter);1.0
+First aid kit;0.8
 ```
 
-## Dosya Yapısı
+## Project Structure
 ```
 ├── project/Main.java
 ├── base_items_high.txt
@@ -37,7 +36,7 @@ Su (1 litre);1.0
 └── chronic_items.txt
 ```
 
-## Örnek Kullanım
+## Example Menu
 ```
 1- Create New Earthquake Bag
 2- Add New Item to Category
@@ -45,5 +44,5 @@ Su (1 litre);1.0
 0- Exit
 ```
 
-## Proje Hakkında
-Üniversite dersi kapsamında geliştirildi.
+## About
+Developed for a university course.
